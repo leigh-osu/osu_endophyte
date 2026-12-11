@@ -11,3 +11,7 @@ services:
     arguments: ['@osu_endophyte.workflow.helper']
     tags:
       - { name: event_subscriber }
+  # PDF output for the sample tracker and the test certificates.
+  osu_endophyte.pdf:
+    class: Drupal\osu_endophyte\Pdf\PdfBuilder
+    arguments: ['@file_system']

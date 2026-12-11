@@ -3,35 +3,30 @@
 namespace Drupal\osu_endophyte\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
-//use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\node\NodeInterface;
-//use \Drupal\field\Entity\FieldConfig;
-use Drupal\pdf_using_mpdf\Conversion\ConvertToPdf;
 use Drupal\Core\Url;
-//use Symfony\Component\DependencyInjection\ContainerInterface;
-//use Drupal\Core\Extension\ModuleHandlerInterface;
-use Drupal\pdf_using_mpdf\ConvertToPdfInterface;
-use Symfony\Component\HttpFoundation\RedirectResponse;
-//use Drupal\pdf_using_mpdf\Controller\GeneratePdf;
-//use Symfony\Component\HttpFoundation\Response;
-//use Drupal\group\Entity\GroupContent;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class TestCertificate extends ControllerBase{
 
   /**
-   * Generate a tracking PDF for a sample
+   * Generate the certificate PDF for one completed test of a sample
    *
    * @param NodeInterface|null $node
    * @param null $test_type
-   * @return RedirectResponse
+   * @return Response
+   *   The PDF, shown in the browser.
    */
-  public function generate($node = NULL, $test_type = NULL): RedirectResponse {
+  public function generate($node = NULL, $test_type = NULL): Response {
+    if (!$node instanceof NodeInterface || $node->bundle() !== 'sample') {
+      throw new NotFoundHttpException();
+    }
     $url = Url::fromRoute('entity.node.canonical', ['node' => $node->id()], ['absolute' => TRUE])->toString();
     $relationships = \Drupal\group\Entity\GroupRelationship::loadByEntity($node);
     if (!$relationships) {
-      //add error handling for no group affiliation with node
-      return NULL;
+      // A sample that belongs to no client has no certificate.
+      throw new NotFoundHttpException();
     }
     $relationship = reset($relationships);
     $group = \Drupal\group\Entity\Group::load($relationship->getGroupId());
@@ -161,23 +156,16 @@ ergocornine, alpha-ergocryptine, and ergocristine, when the value(s) are at or a
           'group_name' => $group->label(),
         ];
 
-        // Load the Twig theme engine so we can use twig_render_template().
-        include_once \Drupal::root() . '/core/themes/engines/twig/twig.engine';
-        $markup = twig_render_template(\Drupal::service('extension.list.module')->getPath('osu_endophyte') . "/templates/osu-endophyte-test-certificate.html.twig", $variables);
+        $markup = \Drupal::service('twig')
+          ->load($module_path . '/templates/osu-endophyte-test-certificate.html.twig')
+          ->render($variables);
 
-        /** @var ConvertToPdfInterface $pdf */
-        $pdfService = \Drupal::service('pdf_using_mpdf.conversion');
         $pdf_title = $node->getTitle() .'-'. $test_type;
-        $settings = array(
-          'pdf_set_title' => $pdf_title,
-          'pdf_filename' => $pdf_title .'.pdf',
-          'pdf_set_author' => 'OSU Endophyte Service Laboratory',
-          'pdf_css_file' => $module_path . '/assets/test_certificate.css',
-        );
-        // $pdfService->convert($html, $settings, $context);
-        $pdfService->convert($markup, $settings);
-
-        return new RedirectResponse('/');
+        return \Drupal::service('osu_endophyte.pdf')->response($markup, $pdf_title . '.pdf', [
+          'title' => $pdf_title,
+          'author' => 'OSU Endophyte Service Laboratory',
+          'css' => file_get_contents(\Drupal::root() . '/' . $module_path . '/assets/test_certificate.css'),
+        ]);
       }
     }
     throw new NotFoundHttpException();

@@ -10,20 +10,28 @@ endophyte alkaloids — ergovaline, lolitrem B, ergot and pellet assays.
   with a guard (`src/Guard/SampleGuard.php`) that decides which transitions a
   given role may apply, and a transition subscriber that reacts once one lands.
 - **Test certificates** — `src/Controller/TestCertificate.php` renders the
-  signed PDF a client receives, via `pdf_using_mpdf`. The certificate is styled
-  by `assets/test_certificate.css`, handed to mPDF directly as `pdf_css_file`,
-  so it does not depend on the active theme.
-- **Sample tracker and dashboard** — controllers and templates for the lab's
-  day-to-day queue views.
-- **Lab statistics block** — `src/Plugin/Block/LabStatsBlock.php`, styled by
-  `assets/labstatsblock.css` attached through the block's own library.
+  signed PDF a client receives (`/node/NID/certificate/TEST`). The certificate
+  is styled by `assets/test_certificate.css`, handed to the PDF builder
+  directly, so it does not depend on the active theme.
+- **Sample tracker** — `src/Controller/SampleTracker.php` renders the page a
+  client prints and ships with a sample (`/node/NID/tracker`), with a QR code
+  that leads back to the sample.
+- **PDF output** — `src/Pdf/PdfBuilder.php` (service `osu_endophyte.pdf`)
+  turns those two HTML documents into PDF with the mPDF library. Page setup
+  (A4, DejaVu Sans 12pt, margins) is fixed in that class. Both routes require
+  view access to the sample.
+- **Dashboard** — controller and template for the lab's day-to-day queue.
+- **Lab statistics block** — `src/Plugin/Block/LabStatsBlock.php`.
+- **Site styling** — `assets/site.css`, attached on Manzanita pages: test
+  colours, sample listings, dashboard, sample form, accounting report.
 - **Validation constraints** — sample status and sample test constraints that
   keep a sample's paragraphs consistent with its workflow state.
 
 ## Requirements
 
-Declared in `osu_endophyte.info.yml`: `pdf_using_mpdf`, `state_machine`,
-`computed_field` and `auto_entitylabel`.
+Declared in `osu_endophyte.info.yml`: `state_machine`, `computed_field` and
+`auto_entitylabel`. Declared in `composer.json`: the `mpdf/mpdf` and
+`tecnickcom/tc-lib-barcode` libraries.
 
 ## Installation
 

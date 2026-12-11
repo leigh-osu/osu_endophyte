@@ -1,0 +1,11 @@
+# Site styling, attached on front-end pages by osu_endophyte_page_attachments().
+#
+# Note: osu_endophyte.library.yml (singular) next to this file is not a name
+# Drupal reads, so its "labstatsblock" library has never loaded. It is left
+# out of here on purpose: its rules (red text on a blue cell) were a
+# placeholder, and the Lab Statistics colours live in assets/site.css.
+site:
+  version: 1.x
+  css:
+    theme:
+      assets/site.css: {}

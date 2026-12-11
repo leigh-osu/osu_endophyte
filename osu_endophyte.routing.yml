@@ -1,21 +1,11 @@
-
-#osu_endophyte.pdf_generator:
-#  path: 'node/{node}/testpdf'
-#  defaults:
-#    _controller: '\Drupal\osu_endophyte\Controller\PDFGenerator::generate'
-#  requirements:
-#    _access_generate_pdf: '{node}'
-#  options:
-#    no_cache: 'TRUE'
-#    parameters:
-#      node:
-#        type: entity:node
 osu_endophyte.sample_tracker:
   path: 'node/{node}/tracker'
   defaults:
     _controller: '\Drupal\osu_endophyte\Controller\SampleTracker::generate'
   requirements:
-    _permission: 'access content'
+    # The reader must be allowed to view the sample itself. 'access content'
+    # alone let anyone, signed in or not, fetch any sample's document by id.
+    _entity_access: 'node.view'
   options:
     no_cache: 'TRUE'
     parameters:
@@ -26,7 +16,9 @@ osu_endophyte.test_certificate:
   defaults:
     _controller: '\Drupal\osu_endophyte\Controller\TestCertificate::generate'
   requirements:
-    _permission: 'access content'
+    # The reader must be allowed to view the sample itself. 'access content'
+    # alone let anyone, signed in or not, fetch any sample's document by id.
+    _entity_access: 'node.view'
   options:
     no_cache: 'TRUE'
     parameters:

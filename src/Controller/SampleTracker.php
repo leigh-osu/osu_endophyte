@@ -5,8 +5,8 @@ namespace Drupal\osu_endophyte\Controller;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\node\NodeInterface;
 use Drupal\Core\Url;
-use Drupal\pdf_using_mpdf\ConvertToPdfInterface;
-use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Com\Tecnick\Barcode\Barcode as Barcode;
 
 class SampleTracker extends ControllerBase{
@@ -15,15 +15,19 @@ class SampleTracker extends ControllerBase{
    * Generate a tracking PDF for a sample
    *
    * @param NodeInterface|null $node
-   * @return RedirectResponse
+   * @return Response
+   *   The PDF, shown in the browser.
    */
-  public function generate($node = NULL) {
+  public function generate($node = NULL): Response {
+    if (!$node instanceof NodeInterface || $node->bundle() !== 'sample') {
+      throw new NotFoundHttpException();
+    }
 
     $url = Url::fromRoute('entity.node.canonical', ['node' => $node->id()], ['absolute' => TRUE])->toString();
     $relationships = \Drupal\group\Entity\GroupRelationship::loadByEntity($node);
     if (!$relationships) {
-      //add error handling for no group affiliation with node
-      return;
+      // A sample that belongs to no client has nothing to print.
+      throw new NotFoundHttpException();
     }
     $relationship = reset($relationships);
     $group = \Drupal\group\Entity\Group::load($relationship->getGroupId());
@@ -68,16 +72,13 @@ class SampleTracker extends ControllerBase{
       $variables['pellet'] = $pellet->entity->field_test_status->value;
     }
 
-    // Load the Twig theme engine so we can use twig_render_template().
-    include_once \Drupal::root() . '/core/themes/engines/twig/twig.engine';
-    $renderedNode = twig_render_template(\Drupal::service('extension.list.module')->getPath('osu_endophyte') . "/templates/osu-endophyte-sample-tracker.html.twig", $variables);
+    $html = \Drupal::service('twig')
+      ->load(\Drupal::service('extension.list.module')->getPath('osu_endophyte') . '/templates/osu-endophyte-sample-tracker.html.twig')
+      ->render($variables);
 
-    /** @var ConvertToPdfInterface $pdf */
-    $pdfService = \Drupal::service('pdf_using_mpdf.conversion');
-//    $pdfService->convert($html, $settings, $context);
-    $pdfService->convert($renderedNode);
-
-    return new RedirectResponse($url);
+    return \Drupal::service('osu_endophyte.pdf')->response($html, $node->getTitle() . '-tracker.pdf', [
+      'author' => 'OSU Endophyte Service Laboratory',
+    ]);
   }
 
   /**

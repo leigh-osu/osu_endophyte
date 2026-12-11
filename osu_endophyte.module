@@ -307,6 +307,76 @@ function osu_endophyte_entity_type_alter(array &$entity_types) {
 //}
 
 /**
+ * Implements hook_page_attachments().
+ *
+ * Site-specific CSS for the public theme; admin pages (claro) are left alone.
+ */
+function osu_endophyte_page_attachments(array &$attachments) {
+  if (\Drupal::theme()->getActiveTheme()->getName() === 'manzanita') {
+    $attachments['#attached']['library'][] = 'osu_endophyte/site';
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for html templates.
+ *
+ * Gives the body a class for the first segment of the path, as the previous
+ * theme did, so site.css can lay out individual pages (the samples listing).
+ */
+function osu_endophyte_preprocess_html(array &$variables) {
+  if (\Drupal::theme()->getActiveTheme()->getName() !== 'manzanita') {
+    return;
+  }
+  $path = \Drupal::service('path.current')->getPath();
+  $alias = \Drupal::service('path_alias.manager')->getAliasByPath($path);
+  $first = explode('/', trim($alias, '/'))[0] ?? '';
+  if ($first !== '') {
+    $variables['attributes']['class'][] = 'path-' . \Drupal\Component\Utility\Html::getClass($first);
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for views table templates.
+ *
+ * Accounting report: the view groups rows by client and the group title
+ * ("Client: NAME") would be the table caption. Hand the client name to
+ * views-view-table--accounting-report.html.twig as a heading instead, and
+ * leave the table without a caption.
+ */
+function osu_endophyte_preprocess_views_view_table(array &$variables) {
+  if ($variables['view']->id() !== 'accounting_report' || empty($variables['title'])) {
+    return;
+  }
+  $name = trim(strip_tags((string) $variables['title']));
+  // Drop the field label the grouping puts in front of the name.
+  $name = preg_replace('/^Client:\s*/', '', $name);
+  $variables['group_heading'] = \Drupal\Component\Utility\Html::decodeEntities($name);
+  // Core has already copied the title into the caption; a caption set on the
+  // view itself (none today) would be kept.
+  if (empty($variables['view']->style_plugin->options['caption'])) {
+    $variables['caption'] = '';
+  }
+  $variables['title'] = '';
+  $variables['caption_needed'] = !empty($variables['caption']) || !empty($variables['summary_element']);
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for views templates.
+ *
+ * Names each view on its wrapper (view-id-NAME, view-display-id-NAME), as the
+ * previous theme did; Madrone's template leaves them out, and the test-column
+ * colours in site.css are keyed on them.
+ */
+function osu_endophyte_preprocess_views_view(array &$variables) {
+  if (\Drupal::theme()->getActiveTheme()->getName() !== 'manzanita') {
+    return;
+  }
+  $variables['attributes']['class'][] = 'view';
+  $variables['attributes']['class'][] = 'view-id-' . $variables['id'];
+  $variables['attributes']['class'][] = 'view-display-id-' . $variables['display_id'];
+}
+
+/**
  * Implements hook_theme().
  * @param $existing
  * @param $type
@@ -332,6 +402,11 @@ function osu_endophyte_theme($existing, $type, $theme, $path) {
     'osu_endophyte_test_certificate' => [
       'template' => 'osu-endophyte-test-certificate',
       'base hook' => 'node',
+    ],
+    // Accounting report: client name as a heading above each client's table.
+    'views_view_table__accounting_report' => [
+      'template' => 'views-view-table--accounting-report',
+      'base hook' => 'views_view_table',
     ],
   );
 }

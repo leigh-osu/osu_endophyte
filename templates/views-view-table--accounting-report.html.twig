@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * Accounting report: one table per client.
+ *
+ * The view groups its rows by client. The group title is normally printed as
+ * the table's caption (under the table in Manzanita); here it is a heading
+ * above the table instead. osu_endophyte_preprocess_views_view_table() moves
+ * the title into group_heading, so the theme's own table template prints the
+ * table itself with no caption.
+ */
+#}
+{% if group_heading %}
+  <h2 class="accounting-report__client">{{ group_heading }}</h2>
+{% endif %}
+{% include '@madrone/views/views-view-table.html.twig' %}

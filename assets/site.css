@@ -1,0 +1,355 @@
+/**
+ * Endophyte Service Lab site-specific styling.
+ *
+ * Attached on every front-end page by osu_endophyte_page_attachments().
+ * These rules used to live in the cas_larch theme, which only this lab's
+ * workflow needed them from; Manzanita is shared with other sites, so they
+ * belong to the site module.
+ *
+ * Test colours (OSU secondary palette), used wherever a test is shown:
+ *   ergovaline  reindeer moss  #c4d6a4
+ *   lolitrem B  candela        #fdd26e
+ *   pellet      till           #b7a99a
+ *   ergot       moondust       #c6dae7
+ */
+
+/* ---------------------------------------------------------------------
+   Fields: bold labels with a colon, values indented under block labels.
+   --------------------------------------------------------------------- */
+
+#madrone-content-container .field {
+  margin-bottom: 0.35em;
+}
+
+#madrone-content-container .field--label-inline > .field__label::after {
+  content: ":";
+}
+
+#madrone-content-container .field--name-field-phone-type {
+  display: inline-block;
+  font-weight: bold;
+}
+
+#madrone-content-container .field--name-field-phone-type::after {
+  content: ":";
+}
+
+#madrone-content-container .field--name-field-number {
+  display: inline-block;
+}
+
+/* ---------------------------------------------------------------------
+   Sample record: one coloured panel per test.
+   --------------------------------------------------------------------- */
+
+.field--name-field-sample-test-ergot {
+  background-color: #c6dae7;
+}
+
+.field--name-field-sample-test-ergovaline {
+  background-color: #c4d6a4;
+}
+
+.field--name-field-sample-test-lolitrem-b {
+  background-color: #fdd26e;
+}
+
+.field--name-field-sample-test-pellet {
+  background-color: #b7a99a;
+}
+
+.field--name-field-sample-test-ergot,
+.field--name-field-sample-test-ergovaline,
+.field--name-field-sample-test-lolitrem-b,
+.field--name-field-sample-test-pellet {
+  display: block;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.field--name-field-sample-test-ergot > .field__label,
+.field--name-field-sample-test-ergovaline > .field__label,
+.field--name-field-sample-test-lolitrem-b > .field__label,
+.field--name-field-sample-test-pellet > .field__label {
+  font-size: 1.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.field--name-field-sample-test-ergot .field,
+.field--name-field-sample-test-ergovaline .field,
+.field--name-field-sample-test-lolitrem-b .field,
+.field--name-field-sample-test-pellet .field {
+  font-size: 0.9rem;
+  padding-left: 20px;
+}
+
+.field--name-field-sample-test-ergot .field--name-field-test-status,
+.field--name-field-sample-test-ergovaline .field--name-field-test-status,
+.field--name-field-sample-test-lolitrem-b .field--name-field-test-status,
+.field--name-field-sample-test-pellet .field--name-field-test-status {
+  font-size: 1.1rem;
+  margin-bottom: 0.3rem;
+  font-style: italic;
+}
+
+.field--name-field-sample-test-ergot .test-certification,
+.field--name-field-sample-test-ergovaline .test-certification,
+.field--name-field-sample-test-lolitrem-b .test-certification,
+.field--name-field-sample-test-pellet .test-certification {
+  font-size: 1.1rem;
+  padding-left: 20px;
+  font-weight: bold;
+  margin-bottom: 0.4rem;
+}
+
+.field--name-field-sample-test-ergot .field--name-field-test-rush-value-ev,
+.field--name-field-sample-test-ergot .field--name-field-test-rush-value-lb,
+.field--name-field-sample-test-ergot .field--name-field-test-final-value,
+.field--name-field-sample-test-ergovaline .field--name-field-test-rush-value-ev,
+.field--name-field-sample-test-ergovaline .field--name-field-test-rush-value-lb,
+.field--name-field-sample-test-ergovaline .field--name-field-test-final-value,
+.field--name-field-sample-test-lolitrem-b .field--name-field-test-rush-value-ev,
+.field--name-field-sample-test-lolitrem-b .field--name-field-test-rush-value-lb,
+.field--name-field-sample-test-lolitrem-b .field--name-field-test-final-value,
+.field--name-field-sample-test-pellet .field--name-field-test-rush-value-ev,
+.field--name-field-sample-test-pellet .field--name-field-test-rush-value-lb,
+.field--name-field-sample-test-pellet .field--name-field-test-final-value {
+  font-size: 1.3rem;
+  margin: 0.5rem 0 0.3rem 0;
+  padding-left: 0;
+}
+
+/* ---------------------------------------------------------------------
+   Sample listings: test columns tinted with their test colour.
+   --------------------------------------------------------------------- */
+
+.view-id-client_samples_archive table th.ergot,
+.view-id-client_samples_archive table td.ergot,
+.view-id-client_samples_in_lab table th.ergot,
+.view-id-client_samples_in_lab table td.ergot,
+.view-id-samples_admin table th.ergot,
+.view-id-samples_admin table td.ergot {
+  min-width: 6em;
+  background-color: rgba(198, 218, 231, 0.25);
+}
+
+.view-id-client_samples_archive table th.ergovaline,
+.view-id-client_samples_archive table td.ergovaline,
+.view-id-client_samples_in_lab table th.ergovaline,
+.view-id-client_samples_in_lab table td.ergovaline,
+.view-id-samples_admin table th.ergovaline,
+.view-id-samples_admin table td.ergovaline {
+  min-width: 6em;
+  background-color: rgba(196, 214, 164, 0.25);
+}
+
+.view-id-client_samples_archive table th.lolitrem-b,
+.view-id-client_samples_archive table td.lolitrem-b,
+.view-id-client_samples_in_lab table th.lolitrem-b,
+.view-id-client_samples_in_lab table td.lolitrem-b,
+.view-id-samples_admin table th.lolitrem-b,
+.view-id-samples_admin table td.lolitrem-b {
+  min-width: 6em;
+  background-color: rgba(253, 210, 110, 0.25);
+}
+
+.view-id-client_samples_archive table th.pellet,
+.view-id-client_samples_archive table td.pellet,
+.view-id-client_samples_in_lab table th.pellet,
+.view-id-client_samples_in_lab table td.pellet,
+.view-id-samples_admin table th.pellet,
+.view-id-samples_admin table td.pellet {
+  min-width: 6em;
+  background-color: rgba(183, 169, 154, 0.25);
+}
+
+/* ---------------------------------------------------------------------
+   Dashboard cards and the Lab Statistics block.
+   --------------------------------------------------------------------- */
+
+.card table {
+  background-color: white;
+}
+
+.card.ergovaline,
+.labstats tr.ergovaline,
+.madrone-sidebar .labstats tr.ergovaline td {
+  background-color: rgba(196, 214, 164, 0.25);
+}
+
+.card.lolitrem-b,
+.labstats tr.lolitrem-b,
+.madrone-sidebar .labstats tr.lolitrem-b td {
+  background-color: rgba(253, 210, 110, 0.25);
+}
+
+.card.pellet,
+.labstats tr.pellet,
+.madrone-sidebar .labstats tr.pellet td {
+  background-color: rgba(183, 169, 154, 0.25);
+}
+
+.card.ergot,
+.labstats tr.ergot,
+.madrone-sidebar .labstats tr.ergot td {
+  background-color: rgba(198, 218, 231, 0.25);
+}
+
+.labstats {
+  margin-bottom: 1em;
+}
+
+.labstats tr td,
+.madrone-sidebar .labstats tr td {
+  /* The theme stripes tables with an inset shadow that hides the row colour. */
+  box-shadow: none;
+  padding: 2px 5px;
+  min-width: 3em;
+}
+
+/* ---------------------------------------------------------------------
+   Sample entry form.
+   --------------------------------------------------------------------- */
+
+/* Save buttons stay in reach on a long form. */
+.node-sample-form,
+.node-sample-edit-form {
+  position: relative;
+}
+
+.node-sample-form #edit-actions,
+.node-sample-edit-form #edit-actions {
+  background-color: white;
+  border-top: 1px solid #8e9089;
+  position: sticky;
+  bottom: 0;
+  padding: 1em 0;
+  z-index: 2;
+}
+
+/* Large tick boxes for use at the bench. */
+.node-sample-form .field--type-boolean input,
+.node-sample-edit-form .field--type-boolean input {
+  transform: scale(2);
+  margin-left: 6px;
+}
+
+.node-sample-form .field--type-boolean label,
+.node-sample-edit-form .field--type-boolean label {
+  padding-left: 10px;
+}
+
+.node-sample-form .paragraphs-dropbutton-wrapper,
+.node-sample-edit-form .paragraphs-dropbutton-wrapper {
+  padding: 1em;
+}
+
+/* Number fields without spinners: values are typed, never stepped. */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* ---------------------------------------------------------------------
+   Dashboard: each row of the tests list is a plain link that opens its
+   table, not a button.
+   --------------------------------------------------------------------- */
+
+#esl-dashboard .card {
+  border-radius: 0;
+}
+
+#esl-dashboard .card-header {
+  cursor: pointer;
+}
+
+#esl-dashboard .card-header h2 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+#esl-dashboard .card-header .btn-link {
+  /* Link colours, whatever the theme's button scheme is. */
+  --bs-btn-color: #d73f09;
+  --bs-btn-hover-color: #d73f09;
+  --bs-btn-active-color: #d73f09;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  text-transform: none;
+  text-decoration: none;
+}
+
+#esl-dashboard .card-header .btn-link:hover,
+#esl-dashboard .card-header .btn-link:focus {
+  text-decoration: underline;
+}
+
+/* ---------------------------------------------------------------------
+   Sample listings: wide tables scroll inside the content column instead
+   of running underneath the sidebar.
+   --------------------------------------------------------------------- */
+
+#madrone-content-container .views-element-container {
+  overflow-x: auto;
+}
+
+/* The sticky table header is now positioned inside that scrolling box, not
+   the window, so it must not be pushed down by the toolbar's height (it
+   would cover the first row). */
+#madrone-content-container .views-element-container thead th {
+  top: 0;
+}
+
+/* The lab's samples listing has 28 columns and its own filter form: use
+   the full window, with the filters down the left as before. !important is
+   needed against the theme's layout utilities (.flex-fill, .col-lg-*). */
+body.path-samples-admin .layout-container main {
+  max-width: none !important;
+  margin-inline: 0 !important;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 992px) {
+  body.path-samples-admin main > .layout-sidebar {
+    order: -1;
+    flex: 0 0 330px !important;
+    width: 330px !important;
+    max-width: 330px;
+  }
+
+  body.path-samples-admin main > .layout-content {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    max-width: none;
+    min-width: 0;
+  }
+}
+
+/* The table scrolls in both directions inside the window, so the header
+   row and the horizontal scrollbar are always in reach. */
+body.path-samples-admin #madrone-content-container .views-element-container {
+  max-height: calc(100vh - 14rem);
+  overflow-y: auto;
+}
+
+.views-exposed-form {
+  max-width: 300px;
+}
+
+/* ---------------------------------------------------------------------
+   Accounting report: client name above each client's table.
+   --------------------------------------------------------------------- */
+
+.accounting-report__client {
+  margin: 2rem 0 0.5rem;
+  text-align: left;
+}
