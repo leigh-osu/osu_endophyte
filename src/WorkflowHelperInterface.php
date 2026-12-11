@@ -25,7 +25,7 @@ interface WorkflowHelperInterface {
    * @return array
    *   An array of transition state labels.
    */
-  public function getAvailableStates(FieldableEntityInterface $entity, AccountInterface $user = NULL);
+  public function getAvailableStates(FieldableEntityInterface $entity, ?AccountInterface $user = NULL);
 
   /**
    * Returns the available transitions of an entity for the given user.

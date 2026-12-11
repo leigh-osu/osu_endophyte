@@ -35,7 +35,7 @@ class WorkflowHelper implements WorkflowHelperInterface {
   /**
    * {@inheritdoc}
    */
-  public function getAvailableStates(FieldableEntityInterface $entity, AccountInterface $user = NULL) {
+  public function getAvailableStates(FieldableEntityInterface $entity, ?AccountInterface $user = NULL) {
     $field = $this->getEntityStateField($entity);
     $allowed_transitions = $field->getTransitions();
 

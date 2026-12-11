@@ -3,20 +3,21 @@
 namespace Drupal\osu_endophyte\Plugin\Block;
 
 use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Block\Attribute\Block;
 use Drupal\Core\Block\BlockBase;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\osu_endophyte\ESL\LabStats;
 
 
 /**
  * Provides a Lab Statistics block.
- *
- * @Block(
- *   id = "osu_endophyte_lab_stats",
- *   admin_label = @Translation("Lab Statistics"),
- *   category = @Translation("Custom")
- * )
  */
+#[Block(
+  id: 'osu_endophyte_lab_stats',
+  admin_label: new TranslatableMarkup('Lab Statistics'),
+  category: new TranslatableMarkup('Custom'),
+)]
 class LabStatsBlock extends BlockBase {
 
   /**

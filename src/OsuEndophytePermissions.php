@@ -3,7 +3,7 @@
 namespace Drupal\osu_endophyte;
 
 use Drupal\Core\StringTranslation\StringTranslationTrait;
-use Drupal\core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
 use Drupal\state_machine\WorkflowManagerInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;

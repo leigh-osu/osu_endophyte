@@ -2,18 +2,19 @@
 
 namespace Drupal\osu_endophyte\Plugin\Validation\Constraint;
 
-use Symfony\Component\Validator\Constraint;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\Core\Validation\Attribute\Constraint;
+use Symfony\Component\Validator\Constraint as SymfonyConstraint;
 
 /**
  * Checks that fields make sense for workflow.
- *
- * @Constraint(
- *   id = "SampleStatus",
- *   label = @Translation("Sample check", context = "Validation"),
- *   type = "entity"
- * )
  */
-class SampleStatusConstraint extends Constraint {
+#[Constraint(
+  id: 'SampleStatus',
+  label: new TranslatableMarkup('Sample check', [], ['context' => 'Validation']),
+  type: 'entity',
+)]
+class SampleStatusConstraint extends SymfonyConstraint {
 
   // The message that will be shown if the value is not an integer.
 //  public $notInteger = '%value is not an integer';
